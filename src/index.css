@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 42 100% 98%;
+    --foreground: 234 47% 14%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 234 47% 14%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 234 47% 14%;
+
+    --primary: 25 95% 53%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 234 47% 14%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 42 45% 96%;
+    --muted-foreground: 234 15% 55%;
+
+    --accent: 234 65% 67%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 42 30% 88%;
+    --input: 42 30% 88%;
+    --ring: 25 95% 53%;
+
+    /* Custom KolamAI tokens */
+    --saffron: 25 95% 53%;
+    --saffron-light: 35 85% 65%;
+    --saffron-dark: 20 100% 45%;
+    --indigo: 234 47% 14%;
+    --indigo-light: 234 35% 25%;
+    --kolam-grid: 42 100% 95%;
+    
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(var(--saffron)), hsl(var(--saffron-light)));
+    --gradient-analysis: linear-gradient(180deg, hsl(var(--kolam-grid)), hsl(var(--background)));
+    --gradient-accent: linear-gradient(90deg, hsl(var(--accent)), hsl(var(--saffron-light)));
+    
+    /* Shadows */
+    --shadow-kolam: 0 8px 32px -8px hsl(var(--saffron) / 0.3);
+    --shadow-analysis: 0 4px 20px -4px hsl(var(--indigo) / 0.15);
+    
+    /* Animation */
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 234 47% 8%;
+    --foreground: 42 100% 98%;
+
+    --card: 234 40% 12%;
+    --card-foreground: 42 100% 98%;
+
+    --popover: 234 40% 12%;
+    --popover-foreground: 42 100% 98%;
+
+    --primary: 25 95% 53%;
+    --primary-foreground: 234 47% 8%;
+
+    --secondary: 234 25% 20%;
+    --secondary-foreground: 42 100% 98%;
+
+    --muted: 234 25% 15%;
+    --muted-foreground: 234 15% 65%;
+
+    --accent: 234 65% 67%;
+    --accent-foreground: 234 47% 8%;
+
+    --destructive: 0 62.8% 50%;
+    --destructive-foreground: 42 100% 98%;
+
+    --border: 234 25% 20%;
+    --input: 234 25% 20%;
+    --ring: 25 95% 53%;
+    
+    /* Dark mode gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(var(--saffron)), hsl(var(--saffron-dark)));
+    --gradient-analysis: linear-gradient(180deg, hsl(var(--card)), hsl(var(--background)));
+    --shadow-kolam: 0 8px 32px -8px hsl(var(--saffron) / 0.4);
+    --shadow-analysis: 0 4px 20px -4px hsl(var(--saffron) / 0.2);
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
