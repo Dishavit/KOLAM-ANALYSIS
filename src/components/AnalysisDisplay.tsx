@@ -1,4 +1,4 @@
-import { useState } from "react";
+import React, { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -31,6 +31,7 @@ interface AnalysisDisplayProps {
 
 export const AnalysisDisplay = ({ result, isVisible }: AnalysisDisplayProps) => {
   const [activeView, setActiveView] = useState<"original" | "grid" | "vector">("original");
+  const [generatedPatterns, setGeneratedPatterns] = useState<string[]>([]);
 
   if (!result || !isVisible) return null;
 
@@ -41,7 +42,11 @@ export const AnalysisDisplay = ({ result, isVisible }: AnalysisDisplayProps) => 
 
   const generateVariations = () => {
     toast.success("Generating 6 new kolam variations...");
-    // Implementation for variation generation would go here
+    // Simulate generating 6 new pattern images (replace with real logic/API)
+    const newPatterns = Array.from({ length: 6 }, (_, i) =>
+      `${result.vectorized}?variation=${Date.now()}-${i}`
+    );
+    setGeneratedPatterns(newPatterns);
   };
 
   return (
@@ -144,6 +149,31 @@ export const AnalysisDisplay = ({ result, isVisible }: AnalysisDisplayProps) => 
                   </div>
                 </CardContent>
               </Card>
+
+              {/* Generated Patterns Display */}
+              {generatedPatterns.length > 0 && (
+                <Card className="mt-6 shadow-analysis">
+                  <CardHeader>
+                    <CardTitle className="text-lg font-semibold flex items-center gap-2">
+                      <Layers className="w-5 h-5 text-blue-500" />
+                      Generated Kolam Variations
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                      {generatedPatterns.map((patternUrl, idx) => (
+                        <div key={idx} className="aspect-square bg-kolam-grid rounded-lg overflow-hidden flex items-center justify-center">
+                          <img 
+                            src={patternUrl}
+                            alt={`Kolam Variation ${idx + 1}`}
+                            className="w-full h-full object-contain"
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              )}
             </div>
 
             {/* Analysis Details */}
